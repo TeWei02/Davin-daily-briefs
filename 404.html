@@ -3,27 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>找不到頁面 — 技術與商業摘要</title>
+<title>找不到頁面 · 摩登科技 Modern Tech</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#0A0C10">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <style>
-:root{--bg:#fafaf9;--fg:#1f2937;--dim:#6b7280;--accent:#1d4ed8}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f0d;--fg:#e8e6e0;--dim:#9a978f;--accent:#93bbfd}}
+:root{
+  --bg:#0A0C10; --fg:#F2F4F8; --dim:#7C8598; --line2:rgba(255,255,255,.055);
+  --card:rgba(255,255,255,.042); --a1:#6D8BFF; --a2:#3FE0C8;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#F7F8FB;--fg:#101422;--dim:#6B7280;--line2:rgba(16,20,34,.06);
+        --card:#fff;--a1:#3B5BDB;--a2:#0FA98F;}
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:120px 24px;text-align:center}
-h1{font-size:clamp(26px,5vw,38px);margin:0 0 16px}
-p{color:var(--dim);margin:0 0 32px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  display:grid;place-items:center;padding:32px;position:relative;overflow:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(800px 480px at 16% -6%, rgba(109,139,255,.20), transparent 62%),
+    radial-gradient(680px 420px at 90% 8%, rgba(63,224,200,.13), transparent 60%);
+}
+.box{position:relative;text-align:center;max-width:520px}
+.mark{
+  width:52px;height:52px;border-radius:16px;margin:0 auto 28px;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  display:grid;place-items:center;box-shadow:0 20px 44px -18px rgba(109,139,255,.9);
+}
+.mark::after{content:"";width:18px;height:18px;border-radius:5px;background:var(--bg);opacity:.92}
+.code{
+  font-size:clamp(64px,16vw,104px);line-height:1;font-weight:760;letter-spacing:-.06em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(120deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h1{font-size:22px;letter-spacing:-.02em;margin:14px 0 10px;font-weight:680}
+p{color:var(--dim);margin:0 0 30px;font-size:14.5px}
+a.cta{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:13px;
+  font-weight:650;font-size:14.5px;color:#08111C;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 18px 40px -20px rgba(109,139,255,.95);transition:.24s;
+}
+a.cta:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
-<main>
-  <h1>404</h1>
-  <p>這個頁面不存在，可能是摘要還沒產生或網址有誤。</p>
-  <a href="/Davin-daily-briefs/">← 回到歸檔</a>
-</main>
+  <div class="box">
+    <div class="mark"></div>
+    <div class="code">404</div>
+    <h1>這個頁面不在簡報裡</h1>
+    <p>可能是連結過期，或這一天的摘要還沒產生。</p>
+    <a class="cta" href="./">回到歸檔</a>
+  </div>
 </body>
 </html>

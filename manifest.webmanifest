@@ -1,18 +1,36 @@
 {
   "id": "./",
-  "name": "技術與商業摘要 — TeWei02",
-  "short_name": "技術摘要",
-  "description": "技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。看過的可離線閱讀。",
+  "name": "每日簡報 — 摩登科技 Modern Tech",
+  "short_name": "每日簡報",
+  "description": "技術與商業領域值得留意的資訊，每日自動彙整成一份可快速掃讀的簡報。",
   "lang": "zh-Hant",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fafaf9",
-  "theme_color": "#111827",
-  "categories": ["news", "education"],
+  "background_color": "#0A0C10",
+  "theme_color": "#0A0C10",
+  "categories": [
+    "news",
+    "education"
+  ],
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

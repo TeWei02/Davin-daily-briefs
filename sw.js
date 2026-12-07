@@ -4,7 +4,7 @@
  *   靜態資源 → stale-while-revalidate，讀過的文章之後離線也讀得到
  *   只快取「成功且正確」的回應，避免把 404 / 錯誤頁寫進快取
  */
-const VERSION = 'davin-v2';
+const VERSION = 'davin-v3';
 const SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const SHELL = [
   './manifest.webmanifest',
   './archive.json',
   './assets/icons/apple-touch-icon.png',
+  './assets/brief.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];

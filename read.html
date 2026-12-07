@@ -3,119 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>摘要閱讀 — 技術與商業摘要</title>
+<title>每日簡報 · 摩登科技 Modern Tech</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#0A0C10">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#fafaf9;--fg:#1f2937;--dim:#6b7280;--line:#e5e7eb;--accent:#1d4ed8}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f0d;--fg:#e8e6e0;--dim:#9a978f;--line:#2a2820;--accent:#93bbfd}}
+:root{
+  --bg:#0A0C10;
+  --fg:#F2F4F8; --fg2:#C7CDD9; --dim:#7C8598; --dim2:#5A6273;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.055);
+  --card:rgba(255,255,255,.042); --card2:rgba(255,255,255,.07);
+  --a1:#6D8BFF; --a2:#3FE0C8;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.85);
+  --r:20px;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#F7F8FB;
+    --fg:#101422; --fg2:#2C3446; --dim:#6B7280; --dim2:#9AA1AE;
+    --line:rgba(16,20,34,.10); --line2:rgba(16,20,34,.06);
+    --card:#FFFFFF; --card2:#FFFFFF;
+    --a1:#3B5BDB; --a2:#0FA98F;
+    --shadow:0 20px 50px -30px rgba(16,20,34,.32);
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:72px 24px 96px}
-.top{margin:0 0 40px;font-size:14px}
-h1{font-size:clamp(24px,4.5vw,32px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-size:14px;letter-spacing:.1em;color:var(--dim);font-weight:600;margin:40px 0 12px;text-transform:uppercase}
-h3{font-size:15px;margin:28px 0 8px}
-ul{padding-left:20px;margin:0 0 24px}
-li{margin:0 0 12px}
-blockquote{margin:6px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--line);color:var(--dim);font-size:14px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-.dim{color:var(--dim);font-size:13px}
-p{margin:0 0 16px}
-strong{font-weight:600}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(109,139,255,.18), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgba(63,224,200,.12), transparent 60%);
+}
+@media (prefers-color-scheme:light){
+  body::before{background:
+    radial-gradient(900px 520px at 12% -8%, rgba(59,91,219,.13), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgba(15,169,143,.09), transparent 60%);}
+}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 26px}
+
+/* 進度條 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .1s linear}
+
+/* 頂欄 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  background:color-mix(in srgb, var(--bg) 74%, transparent);
+  border-bottom:1px solid var(--line2);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line2);transition:.22s}
+.back:hover{color:var(--fg);border-color:var(--line);background:var(--card)}
+.back svg{width:13px;height:13px}
+.brandmini{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);font-weight:600}
+.mark{width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,var(--a1),var(--a2));
+  display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(109,139,255,.8)}
+.mark::after{content:"";width:7px;height:7px;border-radius:2px;background:var(--bg);opacity:.92}
+
+/* Hero */
+.hero{padding:62px 0 0}
+.datebar{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.dnum{font-size:clamp(52px,10vw,88px);line-height:.92;font-weight:760;letter-spacing:-.055em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 55%, var(--a1)));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.dmeta{padding-bottom:8px}
+.dmeta .wd{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.dmeta .yr{font-size:15px;color:var(--dim);margin-top:4px}
+.heroMeta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg2);
+  padding:7px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card)}
+.chip b{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:650}
+
+/* 分類導航 */
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.toc a{font-size:13px;color:var(--dim);padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line2);transition:.2s}
+.toc a:hover{color:var(--fg);border-color:var(--line);background:var(--card)}
+.toc a i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:var(--c)}
+
+/* 分類區塊 */
+.block{margin-top:64px;scroll-margin-top:80px}
+.bhead{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.bhead h2{font-size:13px;letter-spacing:.19em;text-transform:uppercase;color:var(--fg2);
+  font-weight:660;margin:0;display:flex;align-items:center;gap:10px}
+.bhead h2 i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 16%, transparent)}
+.bhead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.bhead .cnt{font-size:12px;color:var(--dim2)}
+
+/* 條目卡 */
+.stack{display:grid;gap:14px}
+.item{
+  position:relative;overflow:hidden;display:block;
+  padding:24px 26px 22px 30px;border-radius:var(--r);
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line2);box-shadow:var(--shadow);
+  transition:.3s cubic-bezier(.2,.7,.3,1);
+}
+.item::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 20%, transparent));
+}
+.item::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:180px;height:180px;
+  background:radial-gradient(circle,var(--c),transparent 70%);
+  opacity:.14;filter:blur(24px);pointer-events:none;transition:.3s;
+}
+.item:hover{transform:translateY(-3px);border-color:var(--line)}
+.item:hover::after{opacity:.24}
+.top{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim2);margin-bottom:12px}
+.src{display:inline-flex;align-items:center;gap:7px;color:var(--fg2);font-size:12px}
+.src .dot{width:7px;height:7px;border-radius:50%;background:var(--c);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%, transparent)}
+.clock{font-variant-numeric:tabular-nums}
+.sep{width:3px;height:3px;border-radius:50%;background:var(--dim2);opacity:.55}
+.host{margin-left:auto;font-size:11.5px;color:var(--dim2);letter-spacing:.02em}
+.item h3{font-size:19px;line-height:1.42;letter-spacing:-.018em;margin:0;font-weight:650}
+.item h3 .arrow{display:inline-block;opacity:0;transform:translateX(-4px);transition:.25s;
+  color:var(--c);font-weight:400}
+.item:hover h3 .arrow{opacity:1;transform:translateX(2px)}
+.item p{margin:11px 0 0;font-size:14px;line-height:1.75;color:var(--dim);
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 前後日 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}
+@media (max-width:600px){.pager{grid-template-columns:1fr}}
+.pg{padding:20px 22px;border-radius:16px;border:1px solid var(--line2);background:var(--card);
+  transition:.25s;display:flex;flex-direction:column;gap:6px}
+.pg:hover{border-color:var(--line);transform:translateY(-2px)}
+.pg .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.pg .val{font-size:15px;color:var(--fg2);font-weight:600;font-variant-numeric:tabular-nums}
+.pg.next{text-align:right}
+.pg.off{opacity:.32;pointer-events:none}
+
+footer{margin-top:70px;border-top:1px solid var(--line2);padding:30px 0 60px}
+.fwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12.5px;color:var(--dim)}
+.fwrap .co{display:flex;align-items:center;gap:9px;color:var(--fg2);font-weight:600}
+.fwrap .co .mark{width:18px;height:18px;border-radius:6px}
+.fwrap .co .mark::after{width:6px;height:6px}
+.fwrap nav{margin-left:auto;display:flex;gap:8px}
+.fwrap nav a{padding:6px 12px;border-radius:999px;border:1px solid var(--line2)}
+.fwrap nav a:hover{color:var(--fg);border-color:var(--line)}
+
+.loading{padding:60px 0;color:var(--dim);font-size:14px}
+.state{padding:44px 26px;border-radius:var(--r);border:1px dashed var(--line);
+  color:var(--dim);text-align:center;font-size:14px}
+.state a{color:var(--a1)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <p class="top"><a href="./">← 回到歸檔</a></p>
-  <article id="content"><p class="dim">載入中⋯</p></article>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11 18l-6-6 6-6"/></svg>
+      歸檔
+    </a>
+    <span class="brandmini"><span class="mark"></span>Modern Tech</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="datebar" id="datebar"></div>
+    <div class="heroMeta" id="heroMeta"></div>
+    <div class="toc" id="toc"></div>
+  </section>
+
+  <div id="body"><div class="loading">載入中⋯</div></div>
+
+  <nav class="pager" id="pager"></nav>
 </main>
+
+<footer>
+  <div class="wrap fwrap">
+    <span class="co"><span class="mark"></span>摩登科技 Modern Tech</span>
+    <span>自動彙整 · 每日 09:07（UTC+8）</span>
+    <nav>
+      <a href="./">歸檔</a>
+      <a href="https://github.com/TeWei02/Davin-daily-briefs" target="_blank" rel="noopener">倉庫</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/brief.js"></script>
 <script>
 (function () {
-  var content = document.getElementById('content');
+  var B = window.BRIEF;
+  var $ = function (id) { return document.getElementById(id); };
   var date = (new URLSearchParams(location.search)).get('d') || '';
+  var bodyEl = $('body');
 
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function inline(s) {
-    return s
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  }
-
-  function render(md) {
-    var lines = md.split(/\r?\n/);
-    var out = [];
-    var inList = false;
-
-    for (var i = 0; i < lines.length; i++) {
-      var raw = lines[i];
-
-      var sub = raw.match(/^<sub>(.*)<\/sub>\s*$/);
-      if (sub) {
-        if (inList) { out.push('</ul>'); inList = false; }
-        out.push('<p class="dim">' + inline(esc(sub[1])) + '</p>');
-        continue;
-      }
-
-      var t = esc(raw);
-
-      var li = t.match(/^\s*[-*]\s+(.+)$/);
-      if (li) {
-        if (!inList) { out.push('<ul>'); inList = true; }
-        out.push('<li>' + inline(li[1]) + '</li>');
-        continue;
-      }
-      if (inList) { out.push('</ul>'); inList = false; }
-
-      var h3 = t.match(/^###\s+(.+)$/);
-      if (h3) { out.push('<h3>' + inline(h3[1]) + '</h3>'); continue; }
-
-      var h2 = t.match(/^##\s+(.+)$/);
-      if (h2) { out.push('<h2>' + inline(h2[1]) + '</h2>'); continue; }
-
-      var h1 = t.match(/^#\s+(.+)$/);
-      if (h1) { out.push('<h1>' + inline(h1[1]) + '</h1>'); continue; }
-
-      var bq = t.match(/^&gt;\s?(.*)$/);
-      if (bq) { out.push('<blockquote>' + inline(bq[1]) + '</blockquote>'); continue; }
-
-      if (/^-{3,}\s*$/.test(t)) { out.push('<hr>'); continue; }
-
-      if (!t.trim()) continue;
-      out.push('<p>' + inline(t) + '</p>');
-    }
-    if (inList) out.push('</ul>');
-    return out.join('\n');
-  }
+  /* 閱讀進度 */
+  addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    content.innerHTML = '<p class="dim">缺少或無效的日期參數。<a href="./">回到歸檔</a></p>';
+    $('hero').hidden = true;
+    $('pager').hidden = true;
+    bodyEl.innerHTML = '<div class="state">缺少或無效的日期參數。<a href="./">回到歸檔</a></div>';
     return;
   }
 
-  var path = date.slice(0, 4) + '/' + date.slice(5, 7) + '/' + date + '.md';
+  B.getBrief(date).then(function (brief) {
+    document.title = date + ' · 每日簡報 — 摩登科技';
+    renderHero(brief);
+    renderBody(brief);
+  }).catch(function (err) {
+    $('hero').hidden = true;
+    $('pager').hidden = true;
+    bodyEl.innerHTML = '<div class="state">讀不到 ' + B.esc(date) + ' 的簡報（' +
+      B.esc(err.message) + '）。<a href="./">回到歸檔</a></div>';
+  });
 
-  fetch(path, { cache: 'no-cache' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text();
-    })
-    .then(function (md) {
-      document.title = date + ' 技術與商業摘要';
-      content.innerHTML = render(md);
-    })
-    .catch(function (err) {
-      content.innerHTML = '<p class="dim">讀不到 ' + esc(date) + ' 的摘要（' + esc(err.message) + '）。<a href="./">回到歸檔</a></p>';
+  function renderHero(brief) {
+    var y = date.slice(0, 4), m = date.slice(5, 7);
+    $('datebar').innerHTML =
+      '<div class="dnum">' + B.mmdd(date) + '</div>' +
+      '<div class="dmeta"><div class="wd">' + B.weekday(date) + '</div>' +
+      '<div class="yr">' + y + ' 年 ' + Number(m) + ' 月</div></div>';
+
+    $('heroMeta').innerHTML =
+      '<span class="chip"><b>' + brief.total + '</b> 則情報</span>' +
+      '<span class="chip"><b>' + brief.sourceCount + '</b> 個來源</span>' +
+      '<span class="chip"><b>' + brief.sections.length + '</b> 個分類</span>';
+
+    $('toc').innerHTML = brief.sections.map(function (s, i) {
+      var c = B.colorOf(s.items[0] ? s.items[0].source : '');
+      return '<a href="#s' + i + '"><i style="--c:' + c + '"></i>' +
+        B.esc(s.name) + '　' + s.items.length + '</a>';
+    }).join('');
+  }
+
+  function renderBody(brief) {
+    if (!brief.sections.length) {
+      bodyEl.innerHTML = '<div class="state">這一天沒有彙整到內容。</div>';
+      return;
+    }
+    bodyEl.innerHTML = brief.sections.map(function (s, i) {
+      var cards = s.items.map(function (it) {
+        var c = B.colorOf(it.source);
+        return '<a class="item" style="--c:' + c + '" href="' + B.esc(it.url) + '" target="_blank" rel="noopener">' +
+          '<div class="top">' + B.badge(it) + '<span class="sep"></span>' +
+          '<span class="clock">' + B.esc(it.time || '—') + '</span>' +
+          '<span class="host">' + B.esc(B.host(it.url)) + '</span></div>' +
+          '<h3>' + B.esc(it.title) + '<span class="arrow"> ↗</span></h3>' +
+          (it.summary ? '<p>' + B.esc(it.summary) + '</p>' : '') +
+          '</a>';
+      }).join('');
+      return '<section class="block" id="s' + i + '">' +
+        '<div class="bhead"><h2><i></i>' + B.esc(s.name) + '</h2>' +
+        '<span class="rule"></span><span class="cnt">' + s.items.length + ' 則</span></div>' +
+        '<div class="stack">' + cards + '</div></section>';
+    }).join('');
+  }
+
+  /* 前後日 */
+  B.getJSON('archive.json').then(function (data) {
+    var list = ((data && data.entries) || []).map(function (e) { return e.date; })
+      .sort();
+    if (list.length < 2) { $('pager').hidden = true; return; }
+    var i = list.indexOf(date);
+    var prev = i > 0 ? list[i - 1] : null;
+    var next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+
+    $('pager').innerHTML =
+      '<a class="pg prev' + (prev ? '' : ' off') + '"' + (prev ? ' href="read.html?d=' + prev + '"' : '') + '>' +
+      '<span class="lbl">← 前一日</span><span class="val">' + (prev || '—') + '</span></a>' +
+      '<a class="pg next' + (next ? '' : ' off') + '"' + (next ? ' href="read.html?d=' + next + '"' : '') + '>' +
+      '<span class="lbl">後一日 →</span><span class="val">' + (next || '—') + '</span></a>';
+  }).catch(function () { $('pager').hidden = true; });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
     });
+  }
 })();
 </script>
 </body>

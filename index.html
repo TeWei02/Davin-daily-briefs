@@ -3,109 +3,476 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>技術與商業摘要</title>
-<meta name="description" content="技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。">
-<meta name="theme-color" content="#111827">
+<title>每日簡報 · 摩登科技 Modern Tech</title>
+<meta name="description" content="技術與商業領域值得留意的資訊，每日自動彙整成一份可快速掃讀的簡報。">
+<meta name="theme-color" content="#0A0C10">
 <link rel="canonical" href="https://tewei02.github.io/Davin-daily-briefs/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="技術與商業摘要">
-<meta property="og:description" content="技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。">
+<meta property="og:title" content="每日簡報 · 摩登科技 Modern Tech">
+<meta property="og:description" content="技術與商業領域值得留意的資訊，每日自動彙整成一份可快速掃讀的簡報。">
 <meta property="og:url" content="https://tewei02.github.io/Davin-daily-briefs/">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="每日摘要">
+<meta name="apple-mobile-web-app-title" content="每日簡報">
 <style>
-:root{--bg:#fafaf9;--fg:#1f2937;--dim:#6b7280;--line:#e5e7eb;--accent:#1d4ed8;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f0d;--fg:#e8e6e0;--dim:#9a978f;--line:#2a2820;--accent:#93bbfd;--card:#1a1a16}}
+:root{
+  --bg:#0A0C10; --bg2:#0E1117;
+  --fg:#F2F4F8; --fg2:#C7CDD9; --dim:#7C8598; --dim2:#5A6273;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.055);
+  --card:rgba(255,255,255,.042); --card2:rgba(255,255,255,.07);
+  --a1:#6D8BFF; --a2:#3FE0C8;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.85);
+  --r:20px;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#F7F8FB; --bg2:#FFFFFF;
+    --fg:#101422; --fg2:#2C3446; --dim:#6B7280; --dim2:#9AA1AE;
+    --line:rgba(16,20,34,.10); --line2:rgba(16,20,34,.06);
+    --card:#FFFFFF; --card2:#FFFFFF;
+    --a1:#3B5BDB; --a2:#0FA98F;
+    --shadow:0 20px 50px -30px rgba(16,20,34,.35);
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:96px 24px}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
-p.lead{color:var(--dim);margin:0 0 40px;font-size:17px}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 16px}
-h3{font-size:13px;letter-spacing:.06em;color:var(--dim);font-weight:600;margin:32px 0 12px}
-ul{list-style:none;padding:0;margin:0 0 24px;border-top:1px solid var(--line)}
-li{border-bottom:1px solid var(--line);padding:14px 0;color:var(--dim);display:flex;gap:12px;align-items:baseline;justify-content:space-between}
-li a{flex:1;min-width:0}
-li .count{font-size:13px;color:var(--dim);white-space:nowrap}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:16px}
-#status{color:var(--dim);margin:0 0 32px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(109,139,255,.20), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgba(63,224,200,.14), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(139,92,246,.10), transparent 65%);
+}
+@media (prefers-color-scheme:light){
+  body::before{background:
+    radial-gradient(900px 520px at 12% -8%, rgba(59,91,219,.14), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgba(15,169,143,.10), transparent 60%);}
+}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* ---------- 頂欄 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  background:color-mix(in srgb, var(--bg) 74%, transparent);
+  border-bottom:1px solid var(--line2);
+}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.01em;font-size:15px}
+.mark{
+  width:26px;height:26px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  box-shadow:0 6px 18px -6px rgba(109,139,255,.75);
+  display:grid;place-items:center;
+}
+.mark::after{content:"";width:9px;height:9px;border-radius:2px;background:var(--bg);opacity:.92}
+.brand small{color:var(--dim);font-weight:500;font-size:12.5px;letter-spacing:.02em}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tlink{
+  font-size:13px;color:var(--dim);padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line2);transition:.22s;
+}
+.tlink:hover{color:var(--fg);border-color:var(--line);background:var(--card)}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 12px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);
+}
+.eyebrow .pulse{
+  width:6px;height:6px;border-radius:50%;background:var(--a2);
+  box-shadow:0 0 0 4px rgba(63,224,200,.16);animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+h1{
+  font-size:clamp(34px,6.4vw,64px);line-height:1.06;letter-spacing:-.035em;
+  margin:22px 0 0;font-weight:760;
+}
+h1 .hl{
+  background:linear-gradient(100deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+.lede{color:var(--dim);font-size:16.5px;margin:20px 0 0;max-width:56ch;line-height:1.75}
+.heroMeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg2);
+  padding:8px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card);
+}
+.chip b{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:650}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:30px;
+  padding:14px 24px;border-radius:14px;font-weight:650;font-size:15px;
+  background:linear-gradient(135deg,var(--a1),var(--a2));color:#08111C;
+  box-shadow:0 20px 42px -20px rgba(109,139,255,.9);transition:.24s;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 26px 52px -20px rgba(109,139,255,1)}
+.cta svg{width:15px;height:15px}
+
+/* ---------- 區塊標題 ---------- */
+.sec{margin-top:78px}
+.secHead{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.secHead h2{
+  font-size:12px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--dim);font-weight:640;margin:0;
+}
+.secHead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.secHead .note{font-size:12px;color:var(--dim2);white-space:nowrap}
+
+/* ---------- 焦點卡 ---------- */
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:880px){.focus{grid-template-columns:1fr}}
+.fcard{
+  position:relative;overflow:hidden;padding:26px 24px 22px;border-radius:var(--r);
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line2);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:.3s cubic-bezier(.2,.7,.3,1);
+}
+.fcard::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--c,var(--a1)),transparent 82%);
+}
+.fcard::after{
+  content:"";position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;
+  background:radial-gradient(circle,var(--c,var(--a1)),transparent 68%);
+  opacity:.18;filter:blur(26px);pointer-events:none;
+}
+.fcard:hover{transform:translateY(-5px);border-color:var(--line)}
+.fcard .kicker{
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);
+  margin-bottom:14px;position:relative;
+}
+.fcard h3{
+  font-size:19.5px;line-height:1.36;letter-spacing:-.02em;margin:0;font-weight:660;
+  position:relative;
+}
+.fcard p{
+  margin:12px 0 0;font-size:13.8px;line-height:1.72;color:var(--dim);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  position:relative;
+}
+.fcard .foot{
+  margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:9px;
+  font-size:12px;color:var(--dim2);position:relative;
+}
+
+/* ---------- 來源標籤 ---------- */
+.src{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--fg2)}
+.src .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--c);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+}
+.clock{font-variant-numeric:tabular-nums;color:var(--dim2)}
+.sep{width:3px;height:3px;border-radius:50%;background:var(--dim2);opacity:.6}
+
+/* ---------- 來源分布 ---------- */
+.sources{display:grid;gap:11px;padding:24px;border-radius:var(--r);
+  border:1px solid var(--line2);background:var(--card);box-shadow:var(--shadow)}
+.srow{display:grid;grid-template-columns:130px 1fr 42px;gap:14px;align-items:center;font-size:13px}
+@media (max-width:520px){.srow{grid-template-columns:104px 1fr 34px}}
+.track{height:7px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bar{
+  height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 52%, transparent));
+  width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);
+}
+.srow .n{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:12.5px}
+
+/* ---------- 歸檔 ---------- */
+.month{margin-bottom:34px}
+.monthTitle{
+  display:flex;align-items:center;gap:12px;margin:0 0 16px;
+  font-size:13px;color:var(--dim);letter-spacing:.1em;font-weight:600;
+}
+.monthTitle::after{content:"";flex:1;height:1px;background:var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.acard{
+  position:relative;overflow:hidden;padding:22px 22px 18px;border-radius:18px;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line2);transition:.28s cubic-bezier(.2,.7,.3,1);
+  display:flex;flex-direction:column;min-height:172px;
+}
+.acard:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:var(--shadow)}
+.acard .day{
+  font-size:30px;font-weight:740;letter-spacing:-.045em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.acard .wd{font-size:11.5px;color:var(--dim2);margin-top:7px;letter-spacing:.08em}
+.acard .tt{
+  margin-top:14px;font-size:14.2px;line-height:1.52;color:var(--fg2);font-weight:520;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.acard .bot{
+  margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:10px;
+  font-size:11.5px;color:var(--dim2);
+}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.85}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:var(--line2);color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums;
+}
+.empty{
+  padding:40px 26px;border-radius:var(--r);border:1px dashed var(--line);
+  color:var(--dim);text-align:center;font-size:14px;
+}
+.skeleton{height:172px;border-radius:18px;background:var(--card);border:1px solid var(--line2);
+  animation:sk 1.5s ease-in-out infinite}
+@keyframes sk{0%,100%{opacity:.5}50%{opacity:.9}}
+
+/* ---------- Footer ---------- */
+footer{margin-top:96px;border-top:1px solid var(--line2);padding:34px 0 60px}
+.fwrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--dim)}
+.fwrap .co{display:flex;align-items:center;gap:9px;color:var(--fg2);font-weight:600}
+.fwrap .co .mark{width:20px;height:20px;border-radius:7px}
+.fwrap .marks{width:5px;height:5px;border-radius:1.5px;background:var(--bg);opacity:.9}
+.fwrap nav{margin-left:auto;display:flex;gap:8px}
+.fwrap nav a{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);transition:.2s}
+.fwrap nav a:hover{color:var(--fg);border-color:var(--line)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>技術與商業摘要</h1>
-  <p class="lead">彙整技術與商業領域值得留意的資訊，每日自動更新，依日期歸檔於此倉庫。</p>
-  <h2>歸檔</h2>
-  <p id="status">載入中⋯</p>
-  <div id="archive"></div>
-  <footer>
-    <a href="https://github.com/TeWei02/Davin-daily-briefs">GitHub 倉庫</a> ·
-    <a href="https://tewei02.github.io/">Te-Wei Ko</a>
-  </footer>
-</main>
-<script>
-/* 讀取 archive.json（由 generate_briefs.py 產生）並渲染歸檔清單 */
-(function () {
-  var status = document.getElementById('status');
-  var box = document.getElementById('archive');
 
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="mark"></span>
+      摩登科技 <small>Modern Tech · 每日簡報</small>
+    </a>
+    <nav class="topnav">
+      <a class="tlink" href="#archive">歸檔</a>
+      <a class="tlink" href="https://github.com/TeWei02/Davin-daily-briefs" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow" id="eyebrow"><span class="pulse"></span>Daily Briefing</span>
+    <h1 id="headline">正在彙整今日簡報⋯</h1>
+    <p class="lede" id="lede">技術與商業領域值得留意的資訊，每天自動收斂成一份可以三分鐘掃完的簡報。</p>
+    <div class="heroMeta" id="heroMeta"></div>
+    <a class="cta" id="cta" href="#archive" hidden>
+      閱讀今日全文
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section class="sec" id="focusSection" hidden>
+    <div class="secHead"><h2>今日焦點</h2><span class="rule"></span><span class="note" id="focusNote"></span></div>
+    <div class="focus" id="focus"></div>
+  </section>
+
+  <section class="sec" id="sourceSection" hidden>
+    <div class="secHead"><h2>來源分布</h2><span class="rule"></span><span class="note">依則數排序</span></div>
+    <div class="sources" id="sources"></div>
+  </section>
+
+  <section class="sec" id="archive">
+    <div class="secHead"><h2>歸檔</h2><span class="rule"></span><span class="note" id="archiveNote"></span></div>
+    <div id="archiveBody">
+      <div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap fwrap">
+    <span class="co"><span class="mark"><span class="marks"></span></span>摩登科技 Modern Tech</span>
+    <span>每日 09:07（UTC+8）自動更新</span>
+    <nav>
+      <a href="https://github.com/TeWei02/Davin-daily-briefs" target="_blank" rel="noopener">倉庫</a>
+      <a href="https://tewei02.github.io/" target="_blank" rel="noopener">Te-Wei Ko</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/brief.js"></script>
+<script>
+(function () {
+  var B = window.BRIEF;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fmtUpdated(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
-  fetch('archive.json', { cache: 'no-store' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(function (data) {
-      var entries = (data && data.entries) || [];
-      if (!entries.length) {
-        status.textContent = '尚無歸檔內容，摘要將於每日 09:07（UTC+8）自動產生。';
-        return;
-      }
-      status.remove();
+  B.getJSON('archive.json').then(function (data) {
+    var entries = (data && data.entries) || [];
+    entries = entries.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 
-      var groups = new Map();
-      entries.forEach(function (e) {
-        var ym = String(e.date).slice(0, 7);
-        if (!groups.has(ym)) groups.set(ym, []);
-        groups.get(ym).push(e);
+    if (!entries.length) {
+      $('headline').textContent = '尚未有簡報';
+      $('lede').textContent = '摘要將於每日 09:07（UTC+8）自動產生，稍後回來看看。';
+      $('archiveBody').innerHTML = '<div class="empty">目前沒有歸檔內容。</div>';
+      $('archiveNote').textContent = '';
+      return;
+    }
+
+    var latest = entries[0];
+    renderArchive(entries, data.updated);
+    renderToday(latest.date, entries, data.updated);
+  }).catch(function (err) {
+    $('headline').textContent = '載入失敗';
+    $('lede').textContent = '無法讀取歸檔清單（' + err.message + '）。';
+    $('archiveBody').innerHTML = '<div class="empty">請稍後重新整理。</div>';
+  });
+
+  /* ---------------- 今日 ---------------- */
+  function renderToday(date, entries, updated) {
+    $('eyebrow').innerHTML = '<span class="pulse"></span>Daily Briefing · ' +
+      B.esc(date) + ' ' + B.weekday(date);
+
+    B.getBrief(date).then(function (brief) {
+      var n = brief.total;
+
+      $('headline').innerHTML = '今天值得你留意的<br><span class="hl">' + n + ' 件事</span>';
+      if (brief.lead) $('lede').textContent = brief.lead;
+
+      /* 統計 chips */
+      var chips = [
+        '<span class="chip"><b>' + n + '</b> 則情報</span>',
+        '<span class="chip"><b>' + brief.sourceCount + '</b> 個來源</span>',
+        '<span class="chip"><b>' + brief.sections.length + '</b> 個分類</span>'
+      ];
+      var t = fmtUpdated(updated);
+      if (t) chips.push('<span class="chip">產出於 <b>' + B.esc(t.slice(11)) + '</b></span>');
+      $('heroMeta').innerHTML = chips.join('');
+
+      var cta = $('cta');
+      cta.href = 'read.html?d=' + encodeURIComponent(date);
+      cta.hidden = false;
+
+      /* 焦點：每個分類取第一則，補滿 3 張 */
+      var picks = [];
+      brief.sections.forEach(function (s) {
+        if (s.items[0]) picks.push({ item: s.items[0], section: s.name });
       });
-
-      var frag = document.createDocumentFragment();
-      groups.forEach(function (list, ym) {
-        var parts = ym.split('-');
-        frag.appendChild(el('h3', null, parts[0] + ' 年 ' + parts[1] + ' 月'));
-        var ul = el('ul');
-        list.forEach(function (e) {
-          var li = el('li');
-          var a = el('a', null, e.date + '　' + (e.title || '摘要'));
-          a.href = 'read.html?d=' + encodeURIComponent(e.date);
-          li.appendChild(a);
-          if (typeof e.items === 'number') {
-            li.appendChild(el('span', 'count', e.items + ' 則'));
-          }
-          ul.appendChild(li);
+      if (picks.length < 3) {
+        brief.items.forEach(function (it) {
+          if (picks.length >= 3) return;
+          var dup = picks.some(function (p) { return p.item === it; });
+          if (!dup) picks.push({ item: it, section: it.section });
         });
-        frag.appendChild(ul);
-      });
-      box.appendChild(frag);
-    })
-    .catch(function (err) {
-      status.textContent = '無法載入歸檔清單（' + err.message + '）。';
+      }
+      picks = picks.slice(0, 3);
+
+      if (picks.length) {
+        $('focusSection').hidden = false;
+        $('focusNote').textContent = picks.length + ' 則';
+        $('focus').innerHTML = picks.map(function (p) {
+          var it = p.item;
+          var c = B.colorOf(it.source);
+          return '<a class="fcard" style="--c:' + c + '" href="' + B.esc(it.url) + '" target="_blank" rel="noopener">' +
+            '<div class="kicker">' + B.esc(p.section) + '</div>' +
+            '<h3>' + B.esc(it.title) + '</h3>' +
+            (it.summary ? '<p>' + B.esc(it.summary) + '</p>' : '') +
+            '<div class="foot">' + B.badge(it) + '<span class="sep"></span>' + B.clock(it.time) + '</div>' +
+            '</a>';
+        }).join('');
+      }
+
+      /* 來源分布 */
+      if (brief.sources.length) {
+        $('sourceSection').hidden = false;
+        var max = brief.sources[0].count || 1;
+        $('sources').innerHTML = brief.sources.map(function (s) {
+          return '<div class="srow">' +
+            B.badge({ source: s.name }) +
+            '<div class="track"><div class="bar" style="--c:' + s.color + '" data-w="' +
+            Math.max(6, Math.round(s.count / max * 100)) + '"></div></div>' +
+            '<span class="n">' + s.count + '</span>' +
+            '</div>';
+        }).join('');
+        requestAnimationFrame(function () {
+          document.querySelectorAll('.bar').forEach(function (b) {
+            b.style.width = b.dataset.w + '%';
+          });
+        });
+      }
+    }).catch(function () {
+      $('headline').innerHTML = '今日簡報<span class="hl">整理中</span>';
+      $('lede').textContent = '最新一份簡報的內容暫時讀不到，可直接進入歸檔閱讀。';
+      var cta = $('cta');
+      cta.href = 'read.html?d=' + encodeURIComponent(date);
+      cta.hidden = false;
     });
+  }
+
+  /* ---------------- 歸檔 ---------------- */
+  function renderArchive(entries, updated) {
+    var groups = new Map();
+    entries.forEach(function (e) {
+      var ym = String(e.date).slice(0, 7);
+      if (!groups.has(ym)) groups.set(ym, []);
+      groups.get(ym).push(e);
+    });
+
+    var html = '';
+    groups.forEach(function (list, ym) {
+      var p = ym.split('-');
+      html += '<div class="month"><h3 class="monthTitle">' + p[0] + ' 年 ' + Number(p[1]) + ' 月' +
+        '<span class="pill">' + list.length + ' 份</span></h3><div class="grid">';
+      list.forEach(function (e) {
+        html += '<a class="acard" href="read.html?d=' + encodeURIComponent(e.date) + '">' +
+          '<div class="day">' + B.mmdd(e.date) + '</div>' +
+          '<div class="wd">' + B.weekday(e.date) + '</div>' +
+          '<div class="tt">' + B.esc(e.title || '技術與商業摘要') + '</div>' +
+          '<div class="bot">' +
+          (typeof e.items === 'number' ? '<span class="pill">' + e.items + ' 則</span>' : '') +
+          '<span class="dots">' + dotsFor(e) + '</span>' +
+          '</div></a>';
+      });
+      html += '</div></div>';
+    });
+
+    $('archiveBody').innerHTML = html || '<div class="empty">目前沒有歸檔內容。</div>';
+    $('archiveNote').textContent = entries.length + ' 份 · 更新 ' + fmtUpdated(updated);
+  }
+
+  /* 每張歸檔卡右下的來源色點（最多 5 個） */
+  function dotsFor(e) {
+    var colors = e.sources || [];
+    if (!colors.length) return '';
+    return colors.slice(0, 5).map(function (s) {
+      return '<i style="--c:' + B.colorOf(s) + '"></i>';
+    }).join('');
+  }
+
+  /* 若 archive.json 有 source 清單就順手補上色點 */
+  B.getJSON('archive.json').then(function (d) {
+    var list = (d && d.entries) || [];
+    var need = list.some(function (e) { return !e.sources; });
+    if (!need) return;
+    list.forEach(function (e) {
+      B.getBrief(e.date).then(function (b) {
+        e.sources = b.sources.map(function (s) { return s.name; });
+        var el = document.querySelector('.acard[href="read.html?d=' + encodeURIComponent(e.date) + '"] .dots');
+        if (el) el.innerHTML = dotsFor(e);
+      }).catch(function () {});
+    });
+  }).catch(function () {});
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
