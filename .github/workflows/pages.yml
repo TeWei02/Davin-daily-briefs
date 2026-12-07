@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # GITHUB_TOKEN 推送的 commit 不會觸發 push 型 workflow，
+  # 所以每日摘要由 bot 提交後，改由這裡監聽 Daily Briefs 完成來部署。
+  workflow_run:
+    workflows: ["Daily Briefs"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +21,8 @@ concurrency:
 
 jobs:
   build:
+    # 由 Daily Briefs 觸發時，只在其成功後才部署
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
