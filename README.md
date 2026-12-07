@@ -7,7 +7,6 @@
 [![Daily Briefs](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/daily-briefs.yml/badge.svg)](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/daily-briefs.yml)
 [![Deploy to GitHub Pages](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/pages.yml/badge.svg)](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/pages.yml)
 [![GitHub last commit](https://img.shields.io/github/last-commit/TeWei02/Davin-daily-briefs)](https://github.com/TeWei02/Davin-daily-briefs/commits/main)
-[![GitHub](https://img.shields.io/github/license/TeWei02/Davin-daily-briefs)](LICENSE)
 
 **線上閱讀：** <https://tewei02.github.io/Davin-daily-briefs/>
 
@@ -59,7 +58,3 @@ python3 .github/scripts/generate_briefs.py              # 產生今日摘要
 python3 .github/scripts/generate_briefs.py --date 2026-12-01
 python3 .github/scripts/generate_briefs.py --index-only # 只重建索引
 ```
-
-## 授權
-
-[MIT](LICENSE)

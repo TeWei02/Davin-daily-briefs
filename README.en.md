@@ -7,7 +7,6 @@ Automatically compiled daily briefs on technology and business, delivered as a s
 [![Daily Briefs](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/daily-briefs.yml/badge.svg)](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/daily-briefs.yml)
 [![Deploy to GitHub Pages](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/pages.yml/badge.svg)](https://github.com/TeWei02/Davin-daily-briefs/actions/workflows/pages.yml)
 [![GitHub last commit](https://img.shields.io/github/last-commit/TeWei02/Davin-daily-briefs)](https://github.com/TeWei02/Davin-daily-briefs/commits/main)
-[![GitHub](https://img.shields.io/github/license/TeWei02/Davin-daily-briefs)](LICENSE)
 
 **Read online:** <https://tewei02.github.io/Davin-daily-briefs/>
 
@@ -59,7 +58,3 @@ python3 .github/scripts/generate_briefs.py              # generate today's brief
 python3 .github/scripts/generate_briefs.py --date 2026-12-01
 python3 .github/scripts/generate_briefs.py --index-only # rebuild index only
 ```
-
-## License
-
-[MIT](LICENSE)
