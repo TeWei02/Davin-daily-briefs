@@ -3,9 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="技術與商業趨勢摘要彙整 — TeWei02">
+<title>技術與商業摘要</title>
+<meta name="description" content="技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。">
 <meta name="theme-color" content="#111827">
-<title>技術與商業摘要 — TeWei02</title>
+<link rel="canonical" href="https://tewei02.github.io/Davin-daily-briefs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="技術與商業摘要">
+<meta property="og:description" content="技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。">
+<meta property="og:url" content="https://tewei02.github.io/Davin-daily-briefs/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日摘要">
 <style>
 :root{--bg:#fafaf9;--fg:#1f2937;--dim:#6b7280;--line:#e5e7eb;--accent:#1d4ed8;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#0f0f0d;--fg:#e8e6e0;--dim:#9a978f;--line:#2a2820;--accent:#93bbfd;--card:#1a1a16}}
@@ -15,38 +28,91 @@ main{max-width:680px;margin:0 auto;padding:96px 24px}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
 p.lead{color:var(--dim);margin:0 0 40px;font-size:17px}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 16px}
-ul{list-style:none;padding:0;margin:0 0 40px;border-top:1px solid var(--line)}
-li{border-bottom:1px solid var(--line);padding:14px 0;color:var(--dim)}
+h3{font-size:13px;letter-spacing:.06em;color:var(--dim);font-weight:600;margin:32px 0 12px}
+ul{list-style:none;padding:0;margin:0 0 24px;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line);padding:14px 0;color:var(--dim);display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+li a{flex:1;min-width:0}
+li .count{font-size:13px;color:var(--dim);white-space:nowrap}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:16px}
+#status{color:var(--dim);margin:0 0 32px}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="每日摘要">
-<script>
-/* PWA：註冊 Service Worker，讓摘要站可安裝成 App、可離線閱讀 */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
 </head>
 <body>
 <main>
   <h1>技術與商業摘要</h1>
-  <p class="lead">彙整技術與商業領域值得留意的資訊，依日期歸檔於此倉庫。</p>
+  <p class="lead">彙整技術與商業領域值得留意的資訊，每日自動更新，依日期歸檔於此倉庫。</p>
   <h2>歸檔</h2>
-  <ul>
-    <li>尚無歸檔內容</li>
-  </ul>
+  <p id="status">載入中⋯</p>
+  <div id="archive"></div>
   <footer>
     <a href="https://github.com/TeWei02/Davin-daily-briefs">GitHub 倉庫</a> ·
     <a href="https://tewei02.github.io/">Te-Wei Ko</a>
   </footer>
 </main>
+<script>
+/* 讀取 archive.json（由 generate_briefs.py 產生）並渲染歸檔清單 */
+(function () {
+  var status = document.getElementById('status');
+  var box = document.getElementById('archive');
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  fetch('archive.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var entries = (data && data.entries) || [];
+      if (!entries.length) {
+        status.textContent = '尚無歸檔內容，摘要將於每日 09:07（UTC+8）自動產生。';
+        return;
+      }
+      status.remove();
+
+      var groups = new Map();
+      entries.forEach(function (e) {
+        var ym = String(e.date).slice(0, 7);
+        if (!groups.has(ym)) groups.set(ym, []);
+        groups.get(ym).push(e);
+      });
+
+      var frag = document.createDocumentFragment();
+      groups.forEach(function (list, ym) {
+        var parts = ym.split('-');
+        frag.appendChild(el('h3', null, parts[0] + ' 年 ' + parts[1] + ' 月'));
+        var ul = el('ul');
+        list.forEach(function (e) {
+          var li = el('li');
+          var a = el('a', null, e.date + '　' + (e.title || '摘要'));
+          a.href = 'read.html?d=' + encodeURIComponent(e.date);
+          li.appendChild(a);
+          if (typeof e.items === 'number') {
+            li.appendChild(el('span', 'count', e.items + ' 則'));
+          }
+          ul.appendChild(li);
+        });
+        frag.appendChild(ul);
+      });
+      box.appendChild(frag);
+    })
+    .catch(function (err) {
+      status.textContent = '無法載入歸檔清單（' + err.message + '）。';
+    });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
 </body>
 </html>

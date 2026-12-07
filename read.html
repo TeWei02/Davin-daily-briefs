@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摘要閱讀 — 技術與商業摘要</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111827">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#fafaf9;--fg:#1f2937;--dim:#6b7280;--line:#e5e7eb;--accent:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0d;--fg:#e8e6e0;--dim:#9a978f;--line:#2a2820;--accent:#93bbfd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:72px 24px 96px}
+.top{margin:0 0 40px;font-size:14px}
+h1{font-size:clamp(24px,4.5vw,32px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:14px;letter-spacing:.1em;color:var(--dim);font-weight:600;margin:40px 0 12px;text-transform:uppercase}
+h3{font-size:15px;margin:28px 0 8px}
+ul{padding-left:20px;margin:0 0 24px}
+li{margin:0 0 12px}
+blockquote{margin:6px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--line);color:var(--dim);font-size:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.dim{color:var(--dim);font-size:13px}
+p{margin:0 0 16px}
+strong{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <p class="top"><a href="./">← 回到歸檔</a></p>
+  <article id="content"><p class="dim">載入中⋯</p></article>
+</main>
+<script>
+(function () {
+  var content = document.getElementById('content');
+  var date = (new URLSearchParams(location.search)).get('d') || '';
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function inline(s) {
+    return s
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+
+  function render(md) {
+    var lines = md.split(/\r?\n/);
+    var out = [];
+    var inList = false;
+
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i];
+
+      var sub = raw.match(/^<sub>(.*)<\/sub>\s*$/);
+      if (sub) {
+        if (inList) { out.push('</ul>'); inList = false; }
+        out.push('<p class="dim">' + inline(esc(sub[1])) + '</p>');
+        continue;
+      }
+
+      var t = esc(raw);
+
+      var li = t.match(/^\s*[-*]\s+(.+)$/);
+      if (li) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push('<li>' + inline(li[1]) + '</li>');
+        continue;
+      }
+      if (inList) { out.push('</ul>'); inList = false; }
+
+      var h3 = t.match(/^###\s+(.+)$/);
+      if (h3) { out.push('<h3>' + inline(h3[1]) + '</h3>'); continue; }
+
+      var h2 = t.match(/^##\s+(.+)$/);
+      if (h2) { out.push('<h2>' + inline(h2[1]) + '</h2>'); continue; }
+
+      var h1 = t.match(/^#\s+(.+)$/);
+      if (h1) { out.push('<h1>' + inline(h1[1]) + '</h1>'); continue; }
+
+      var bq = t.match(/^&gt;\s?(.*)$/);
+      if (bq) { out.push('<blockquote>' + inline(bq[1]) + '</blockquote>'); continue; }
+
+      if (/^-{3,}\s*$/.test(t)) { out.push('<hr>'); continue; }
+
+      if (!t.trim()) continue;
+      out.push('<p>' + inline(t) + '</p>');
+    }
+    if (inList) out.push('</ul>');
+    return out.join('\n');
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    content.innerHTML = '<p class="dim">缺少或無效的日期參數。<a href="./">回到歸檔</a></p>';
+    return;
+  }
+
+  var path = date.slice(0, 4) + '/' + date.slice(5, 7) + '/' + date + '.md';
+
+  fetch(path, { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(function (md) {
+      document.title = date + ' 技術與商業摘要';
+      content.innerHTML = render(md);
+    })
+    .catch(function (err) {
+      content.innerHTML = '<p class="dim">讀不到 ' + esc(date) + ' 的摘要（' + esc(err.message) + '）。<a href="./">回到歸檔</a></p>';
+    });
+})();
+</script>
+</body>
+</html>

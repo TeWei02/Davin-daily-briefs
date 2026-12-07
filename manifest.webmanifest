@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "技術與商業摘要 — TeWei02",
-  "short_name": "每日摘要",
-  "description": "技術與商業領域值得留意的資訊，依日期歸檔。看過的可離線閱讀。",
+  "short_name": "技術摘要",
+  "description": "技術與商業領域值得留意的資訊，每日自動彙整，依日期歸檔。看過的可離線閱讀。",
   "lang": "zh-Hant",
   "start_url": "./index.html",
   "scope": "./",
